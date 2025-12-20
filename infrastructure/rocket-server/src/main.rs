@@ -2,30 +2,36 @@
 
 #[macro_use] extern crate rocket;
 
-use rocket::config::*;
+use rocket::{get, routes, Config};
+use rocket::fs::FileServer;
 use rocket::response::Redirect;
-use std::thread;
-use rocket_contrib::serve::StaticFiles;
+use rocket::tokio;
 
-fn main() {
-	// redirect HTTP -> HTTPS
-	thread::spawn(|| {
-		let config = Config::build(Environment::Production)
-			.port(80)
-			.unwrap();
+#[get("/<path..>")]
+fn redirect(path: std::path::PathBuf) -> Redirect {
+    Redirect::to(format!("https://generic-sauce.org/{}", path.display()))
+}
 
+#[rocket::main]
+async fn main() -> Result<(), rocket::Error> {
+    // HTTP -> HTTPS Redirect Server
+    tokio::spawn(async {
+        let config = Config {
+            port: 8080,
+            ..Config::default()
+        };
 
-		#[get("/")]
-		fn redirect() -> Redirect {
-			Redirect::to("https://generic-sauce.de") // TODO make generic
-		}
+        let _ = rocket::custom(config)
+            .mount("/", routes![redirect])
+            .launch()
+            .await;
+    });
 
-		rocket::custom(config)
-			.mount("/", routes![redirect])
-			.launch();
-	});
+    // Main Server
+    let _ = rocket::build()
+        .mount("/", FileServer::from("./static"))
+        .launch()
+        .await?;
 
-	rocket::ignite()
-		.mount("/", StaticFiles::from("./static"))
-		.launch();
+    Ok(())
 }
