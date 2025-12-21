@@ -11,8 +11,9 @@ services:
     restart: "always"
     # network_mode: "host"
     ports:
-      - 7575:7575
-      - 7576:7576
+      - 7575:7575/tcp
+      - 7575:7575/udp
+      - 7576:7576/tcp
     container_name: "elements-game-server-0"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7575 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
@@ -26,8 +27,9 @@ services:
     restart: "always"
     # network_mode: "host"
     ports:
-      - 7577:7577
-      - 7578:7578
+      - 7577:7577/tcp
+      - 7577:7577/udp
+      - 7578:7578/tcp
     container_name: "elements-game-server-1"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7577 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
@@ -41,8 +43,9 @@ services:
     restart: "always"
     # network_mode: "host"
     ports:
-      - 7579:7579
-      - 7580:7580
+      - 7579:7579/tcp
+      - 7579:7579/udp
+      - 7580:7580/tcp
     container_name: "elements-game-server-2"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7579 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
