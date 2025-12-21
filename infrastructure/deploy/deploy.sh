@@ -35,7 +35,7 @@ fi
 
 # build
 echo "Building Game Server + Master Server..."
-docker exec -w /root/elements $ELEMENTS_BUILD_CONTAINER_NAME /root/.cargo/bin/rustup update stable
+# docker exec -w /root/elements $ELEMENTS_BUILD_CONTAINER_NAME /root/.cargo/bin/rustup update stable
 docker exec -w /root/elements $ELEMENTS_BUILD_CONTAINER_NAME /root/.cargo/bin/cargo build --release --package master_server --package game_server
 echo "Building Game Server + Master Server: Done"
 
@@ -75,10 +75,3 @@ cp -r "$ELEMENTS_ROOT_DIR/res" "$GAME_SERVER_PATH/res"
 echo "Starting new game-servers..."
 docker compose up -d
 echo "Starting new game-servers: Done"
-
-# web server
-if [ "$1" == "--web" ]; then
-	cd "$ELEMENTS_ROOT_DIR/infrastructure/rocket-server"
-
-	./do-it.sh
-fi
