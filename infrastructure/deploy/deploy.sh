@@ -11,12 +11,12 @@ ELEMENTS_BUILD_CONTAINER_NAME="elements-build-container"
 ############## CLEANUP OLD CONTAINER ##############
 cd "$MASTER_SERVER_PATH"
 echo "stopping old master container..."
-docker-compose down --timeout 1
+docker compose down --timeout 1
 echo "stopping old master container: Done"
 
 cd "$GAME_SERVER_PATH"
 echo "stopping old game container..."
-docker-compose down --timeout 1
+docker compose down --timeout 1
 echo "stopping old game container: Done"
 
 
@@ -51,7 +51,7 @@ mkdir -p "$MASTER_SERVER_PATH/target/release"
 cp "$ELEMENTS_ROOT_DIR/target/release/master_server" "$MASTER_SERVER_PATH/target/release/elements-master-server"
 
 echo "Starting new master-server..."
-docker-compose up -d
+docker compose up -d
 echo "Starting new master-server: Done"
 
 
@@ -73,7 +73,7 @@ cp "$ELEMENTS_ROOT_DIR/target/release/game_server" "$GAME_SERVER_PATH/target/rel
 cp -r "$ELEMENTS_ROOT_DIR/res" "$GAME_SERVER_PATH/res"
 
 echo "Starting new game-servers..."
-docker-compose up -d
+docker compose up -d
 echo "Starting new game-servers: Done"
 
 # web server
