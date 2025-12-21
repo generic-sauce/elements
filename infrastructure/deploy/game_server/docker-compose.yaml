@@ -12,7 +12,7 @@ services:
     network_mode: "host"
     container_name: "elements-game-server-0"
     working_dir: "/root"
-    command: "/root/target/release/elements-game-server --port 7575 --domain-name generic-sauce.de --identity-file /root/identity.pfx"
+    command: "/root/target/release/elements-game-server --port 7575 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
   elements-game-server-1:
     image: "bruno1996/elements2-server"
     volumes:
@@ -24,7 +24,7 @@ services:
     network_mode: "host"
     container_name: "elements-game-server-1"
     working_dir: "/root"
-    command: "/root/target/release/elements-game-server --port 7577 --domain-name generic-sauce.de --identity-file /root/identity.pfx"
+    command: "/root/target/release/elements-game-server --port 7577 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
   elements-game-server-2:
     image: "bruno1996/elements2-server"
     volumes:
@@ -36,4 +36,4 @@ services:
     network_mode: "host"
     container_name: "elements-game-server-2"
     working_dir: "/root"
-    command: "/root/target/release/elements-game-server --port 7579 --domain-name generic-sauce.de --identity-file /root/identity.pfx"
+    command: "/root/target/release/elements-game-server --port 7579 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"

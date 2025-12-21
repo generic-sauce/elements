@@ -9,7 +9,7 @@ use rocket::tokio;
 
 #[get("/<path..>")]
 fn redirect(path: std::path::PathBuf) -> Redirect {
-    Redirect::to(format!("https://generic-sauce.org/{}", path.display()))
+    Redirect::to(format!("https://elements.generic-sauce.org/{}", path.display()))
 }
 
 #[rocket::main]
