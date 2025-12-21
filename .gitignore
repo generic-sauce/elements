@@ -34,3 +34,4 @@ identity.pfx
 
 # web
 /web_client/site/dist
+.env
