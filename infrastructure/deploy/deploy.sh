@@ -77,7 +77,7 @@ docker compose up -d
 echo "Starting new game-servers: Done"
 
 # web server
-if [ ! "$1" == "--skip-web" ]; then
+if [ "$1" == "--web" ]; then
 	cd "$ELEMENTS_ROOT_DIR/infrastructure/rocket-server"
 
 	./do-it.sh
