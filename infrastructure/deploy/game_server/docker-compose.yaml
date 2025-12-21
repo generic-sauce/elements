@@ -9,7 +9,10 @@ services:
       RUST_BACKTRACE: full
       ELEMENTS_IDENTITY_PASSPHRASE: $ELEMENTS_IDENTITY_PASSPHRASE
     restart: "always"
-    network_mode: "host"
+    # network_mode: "host"
+    ports:
+      - 7575:7575
+      - 7576:7576
     container_name: "elements-game-server-0"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7575 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
@@ -21,7 +24,10 @@ services:
       RUST_BACKTRACE: full
       ELEMENTS_IDENTITY_PASSPHRASE: $ELEMENTS_IDENTITY_PASSPHRASE
     restart: "always"
-    network_mode: "host"
+    # network_mode: "host"
+    ports:
+      - 7577:7577
+      - 7578:7578
     container_name: "elements-game-server-1"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7577 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"
@@ -33,7 +39,10 @@ services:
       RUST_BACKTRACE: full
       ELEMENTS_IDENTITY_PASSPHRASE: $ELEMENTS_IDENTITY_PASSPHRASE
     restart: "always"
-    network_mode: "host"
+    # network_mode: "host"
+    ports:
+      - 7579:7579
+      - 7580:7580
     container_name: "elements-game-server-2"
     working_dir: "/root"
     command: "/root/target/release/elements-game-server --port 7579 --domain-name elements.generic-sauce.org --identity-file /root/identity.pfx"

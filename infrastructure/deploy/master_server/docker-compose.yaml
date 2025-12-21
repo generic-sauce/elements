@@ -9,7 +9,10 @@ services:
     volumes:
       - .:/root
     restart: "always"
-    network_mode: "host"
+    # network_mode: "host"
+    ports:
+      - 7542:7542
+      - 7543:7543
     container_name: "elements-master-server"
     working_dir: "/root"
     command: "/root/target/release/elements-master-server --identity-file /root/identity.pfx"
